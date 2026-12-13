@@ -47,7 +47,7 @@ input:focus,textarea:focus{outline:1px solid var(--silver);border-color:var(--si
 .hint{font-size:.84rem;color:var(--muted)}.notice{background:#252525;border-left:3px solid var(--silver);padding:12px;color:#d6d6d6;font-size:.87rem;margin-top:16px}
 #result{margin-top:14px;padding:12px;border:1px solid #666;color:#eee;display:none}
 footer{text-align:center;padding:30px;color:#aaa;border-top:1px solid var(--line);font-size:.88rem}
-@media(max-width:760px){.hero{padding:48px 6%;grid-template-columns:1fr}.nav{display:none}.booking{grid-template-columns:1fr}.slots{grid-template-columns:repeat(2,1fr)}.mark{height:160px}.map-panel{position:static}
+@media(max-width:760px){.hero{padding:48px 6%;grid-template-columns:1fr}.booking{grid-template-columns:1fr}.slots{grid-template-columns:repeat(2,1fr)}.mark{height:160px}.map-panel{position:static}
 
 #map{
   width:100%;
@@ -94,6 +94,17 @@ footer{flex:none;padding:10px}
 .btn-outline{background:transparent;color:var(--white);border:1px solid var(--silver)}
 .btn-outline:hover{background:#252525}
 .map-panel .btn{margin:0}
+@media(max-width:760px){
+header{padding:10px 5%;gap:10px}
+.brand{font-size:.68rem;letter-spacing:.08em;gap:8px;min-width:0}
+.brand img{width:34px;height:34px}
+.nav .btn{padding:9px 12px;font-size:.7rem;letter-spacing:.02em;white-space:nowrap}
+}
+.mobile-book{display:none}
+@media(max-width:760px){
+.nav{display:none}
+.mobile-book{display:block;text-align:center;margin-top:16px;width:100%}
+}
 </style></head>
 <body>
 <header><div class="brand"><img src="original-logo-rbg.png" alt=""> <span>CM MASSAGE THERAPY</span></div><div class="nav"><a class="btn" href="https://www.slotivo.co.uk/widget/cm-massage" target="_blank">BOOK YOUR APPOINTMENT</a></div></header>
@@ -108,6 +119,7 @@ footer{flex:none;padding:10px}
 <div class="price"><strong>£50</strong><span>Pregnancy Massage, 90 mins</span></div>
 <div class="price"><strong>£50</strong><span>Manual Lymphatic Drainage, 45 mins</span></div>
 </div>
+<a class="btn mobile-book" href="https://www.slotivo.co.uk/widget/cm-massage" target="_blank" rel="noopener noreferrer">BOOK YOUR APPOINTMENT</a>
 </div>
 <aside class="map-panel" aria-label="Google map showing Dungiven"><h2>Find us</h2><div id="map" role="application" aria-label="Interactive Google map centred on Dungiven"><iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d5925!2d-6.9049046!3d54.8962002!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x48606d444d855bf9%3A0x13115d5e1ff5cd00!2sCM%20Massage!5e0!3m2!1sen!2suk!4v1797121058094!5m2!1sen!2suk" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="map-actions"><a class="btn btn-sm" href="https://www.google.com/maps/dir/?api=1&destination=CM+Massage+Dungiven" target="_blank" rel="noopener noreferrer">Get Directions</a><a class="btn btn-sm btn-outline" href="https://www.google.com/maps/search/?api=1&query=CM+Massage+Dungiven" target="_blank" rel="noopener noreferrer">Open in Google Maps</a></div></aside>
 </section>
