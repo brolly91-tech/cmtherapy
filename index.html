@@ -4,18 +4,26 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/png" href="original-logo-rbg.png">
 <title>CM Massage Therapy | Dungiven</title>
-<meta name="description" content="Book a one-hour massage with CM Massage Therapy in Dungiven. £50 per appointment.">
+<meta name="description" content="Book a massage with CM Massage Therapy in Dungiven. Sports massage, pregnancy massage and manual lymphatic drainage.">
 <style>
 :root{--black:#101010;--charcoal:#1a1a1a;--silver:#aeb0b2;--pale:#e8e8e8;--white:#f8f8f7;--line:#393939;--muted:#b9b9b9}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--black);color:var(--white);font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
 header{display:flex;align-items:center;justify-content:space-between;padding:17px 7%;border-bottom:1px solid var(--line);background:#101010}
 .brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.16em;font-size:.9rem}.brand img{width:46px;height:46px;object-fit:contain;filter:grayscale(1)}
 .nav{color:var(--silver);font-size:.9rem}
-.hero{padding:64px 7% 72px;display:grid;grid-template-columns:1.1fr .9fr;gap:45px;align-items:center;background:radial-gradient(ellipse at 75% 40%,#292929 0%,#171717 40%,#101010 78%)}
+.hero{padding:64px 7% 72px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+gap:38px;align-items:start;background:radial-gradient(ellipse at 75% 40%,#292929 0%,#171717 40%,#101010 78%)}
+.hero-copy{min-width:0}
+.hero > .info-card{width:100%;margin:28px 0 0}
+.map-panel{min-width:0;position:sticky;top:24px}
+.map-panel h2{font:400 1.45rem Georgia,serif;margin:0 0 14px}
+#map{position:relative;width:100%;aspect-ratio:4 / 3;overflow:hidden;border:1px solid #484848;border-radius:3px;background:#222}
+#map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.map-note{color:var(--muted);font-size:.82rem;margin:10px 0 0}
 .mark{display:block;width:min(100%,350px);height:205px;object-fit:contain;object-position:left center;filter:grayscale(1);opacity:.95;margin-bottom:14px}
 .eyebrow{text-transform:uppercase;letter-spacing:.22em;font-size:.72rem;color:var(--silver);font-weight:700}
-h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(2.8rem,5.3vw,4.7rem);line-height:1.04;letter-spacing:-.035em;margin:12px 0 18px}
-.hero p{max-width:550px;color:#c8c8c8;font-size:1.08rem}
+h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(1.4rem,2.65vw,2.35rem);line-height:1.04;letter-spacing:-.035em;margin:12px 0 18px}
+.hero p{max-width:550px;color:#c8c8c8;font-size:.81rem}
 .btn{display:inline-block;background:var(--silver);color:#111;text-decoration:none;border:0;border-radius:2px;padding:13px 23px;font-weight:750;letter-spacing:.04em;cursor:pointer}.hero .btn{margin-top:14px}
 .info-card{background:#191919;border:1px solid #484848;padding:27px;border-radius:3px;box-shadow:0 18px 60px #0007}.info-card h2{font:400 1.45rem Georgia,serif;margin:0 0 14px}
 .hours{display:flex;justify-content:space-between;gap:15px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.94rem}.hours:last-of-type{border:0}.hours b{color:#fff}
@@ -39,24 +47,63 @@ input:focus,textarea:focus{outline:1px solid var(--silver);border-color:var(--si
 .hint{font-size:.84rem;color:var(--muted)}.notice{background:#252525;border-left:3px solid var(--silver);padding:12px;color:#d6d6d6;font-size:.87rem;margin-top:16px}
 #result{margin-top:14px;padding:12px;border:1px solid #666;color:#eee;display:none}
 footer{text-align:center;padding:30px;color:#aaa;border-top:1px solid var(--line);font-size:.88rem}
-@media(max-width:760px){.hero{grid-template-columns:1fr;padding:48px 6%}.nav{display:none}.booking{grid-template-columns:1fr}.slots{grid-template-columns:repeat(2,1fr)}.mark{height:160px}}
+@media(max-width:760px){.hero{padding:48px 6%;grid-template-columns:1fr}.nav{display:none}.booking{grid-template-columns:1fr}.slots{grid-template-columns:repeat(2,1fr)}.mark{height:160px}.map-panel{position:static}
+
+#map{
+  width:100%;
+  height:400px;
+  min-height:0;
+  position:relative;
+  overflow:hidden;
+  border:1px solid #484848;
+  border-radius:3px;
+  background:#222;
+}
+}
 
 .social-link{display:inline-flex;align-items:center;gap:9px;color:var(--white);text-decoration:none;border:1px solid #555;padding:10px 16px;border-radius:3px;transition:background .2s,border-color .2s}
 .social-link:hover{background:#252525;border-color:var(--silver)}
 .facebook-icon{width:22px;height:22px;display:block;color:var(--silver);flex:none}
+
+/* Fit-to-screen layout (desktop/tablet): no page scrolling */
+@media(min-width:761px) and (min-height:560px){
+html,body{height:100%}
+body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+header{flex:none;padding:10px 7%}
+.brand img{width:38px;height:38px}
+.hero{flex:1;min-height:0;padding:18px 7%;gap:32px;align-items:stretch}
+.hero-copy{display:flex;flex-direction:column;justify-content:center;min-height:0}
+.mark{height:clamp(60px,12vh,120px);margin-bottom:6px}
+h1{font-size:clamp(1.3rem,4.2vh,2rem);margin:8px 0 10px}
+.hero p{margin:0 0 4px}
+.info-card{padding:16px 20px;margin-top:12px}
+.info-card h2{font-size:1.2rem;margin:0 0 6px}
+.hours{padding:5px 0;font-size:.88rem}
+.price{margin-top:2px;padding-top:4px}
+.price strong{font-size:1.6rem}
+.price span{font-size:.8rem}
+.map-panel{position:static;display:flex;flex-direction:column;min-height:0}
+.map-panel h2{margin:0 0 8px;font-size:1.2rem}
+#map{flex:1;min-height:0;height:auto;aspect-ratio:auto}
+.map-note{margin:6px 0 0;font-size:.75rem}
+footer{flex:none;padding:10px}
+}
 </style></head>
 <body>
-<header><div class="brand"><img src="original-logo-rbg.png" alt=""> <span>CM MASSAGE THERAPY</span></div><div class="nav"><a class="btn" href="https://www.google.com/maps/place/CM+Massage/@54.8962002,-6.9049046,14.75z/data=!4m6!3m5!1s0x48606d444d855bf9:0x13115d5e1ff5cd00!8m2!3d54.8939787!4d-6.8955039!16s%2Fg%2F11yzmnxtvq?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank">THERAPY ROOM LOCATION</a></div></header>
+<header><div class="brand"><img src="original-logo-rbg.png" alt=""> <span>CM MASSAGE THERAPY</span></div><div class="nav"><a class="btn" href="https://www.slotivo.co.uk/widget/cm-massage" target="_blank">BOOK YOUR APPOINTMENT</a></div></header>
 <section class="hero">
-<div><img class="mark" src="original-logo-rbg.png" alt="Lotus emblem from the CM Massage Therapy logo"><div class="eyebrow">Massage · Wellbeing · Time for you</div><h1>A moment to pause.<br>A space to restore.</h1><p>Welcome to CM Massage Therapy. Book a dedicated one-hour massage appointment in Dungiven, in a calm and professional setting.</p><a class="btn" href="https://www.slotivo.co.uk/widget/cm-massage" target="_blank">BOOK YOUR APPOINTMENT</a></div>
+<div class="hero-copy"><img class="mark" src="original-logo-rbg.png" alt="Lotus emblem from the CM Massage Therapy logo"><div class="eyebrow">Massage · Wellbeing · Time for you</div><h1>A moment to pause.<br>A space to restore.</h1><p>Welcome to CM Massage Therapy. Book a dedicated one-hour massage appointment in Dungiven, in a calm and professional setting.</p>
 <div class="info-card"><h2>Appointment hours</h2>
 <div class="hours"><span>Monday – Friday</span><b>4pm – 7pm</b></div>
 <div class="hours"><span>Saturday</span><b>11am – 2pm</b></div>
 <div class="hours"><span>Sunday</span><b>Closed</b></div>
 <div class="price"><strong>£30</strong><span>Sports massage legs, 60 mins, includes cupping</span></div>
 <div class="price"><strong>£30</strong><span>Sports massage back, 60 mins, includes cupping</span></div>
-<div class="price"><strong>£50</strong><span>Pregnancy Massage</span></div>
-<div class="price"><strong>£50</strong><span>Manuak Lymphatic Drainage</span></div>
+<div class="price"><strong>£50</strong><span>Pregnancy Massage, 90 mins</span></div>
+<div class="price"><strong>£50</strong><span>Manual Lymphatic Drainage, 45 mins</span></div>
+</div>
+</div>
+<aside class="map-panel" aria-label="Google map showing Dungiven"><h2>Find us</h2><div id="map" role="application" aria-label="Interactive Google map centred on Dungiven"><iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d5925!2d-6.9049046!3d54.8962002!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x48606d444d855bf9%3A0x13115d5e1ff5cd00!2sCM%20Massage!5e0!3m2!1sen!2suk!4v1797121058094!5m2!1sen!2suk" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="map-note">Map centred on Dungiven. The exact clinic pin can be added once the full address is provided.</p></aside>
 </section>
 
 <footer><a class="social-link" href="https://www.facebook.com/people/CM-Massage-Therapy/61563461102749/" target="_blank" rel="noopener noreferrer" aria-label="Visit CM Massage Therapy on Facebook">
@@ -65,14 +112,5 @@ footer{text-align:center;padding:30px;color:#aaa;border-top:1px solid var(--line
     </svg>
     <span>Facebook</span>
   </a></footer>
-<script>
-const dateEl=document.getElementById('date'),slotsEl=document.getElementById('slots'),form=document.getElementById('bookingForm'),result=document.getElementById('result');let chosenTime=null;
-const now=new Date(),today=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);dateEl.min=today;
-function getBookings(){try{return JSON.parse(localStorage.getItem('cmMassageDemoBookings')||'[]')}catch{return []}}
-function saveBookings(x){localStorage.setItem('cmMassageDemoBookings',JSON.stringify(x))}
-function optionsFor(d){let day=new Date(d+'T12:00:00').getDay();if(day===0)return [];return day===6?['11:00','12:00','13:00']:['16:00','17:00','18:00']}
-function label(t){let [h,m]=t.split(':').map(Number);return (h%12||12)+':'+String(m).padStart(2,'0')+(h>=12?'pm':'am')}
-function render(){chosenTime=null;slotsEl.innerHTML='';if(!dateEl.value){slotsEl.textContent='Choose a date to see times.';return}let opts=optionsFor(dateEl.value);if(!opts.length){slotsEl.textContent='No appointments on Sundays. Please choose another day.';return}let taken=getBookings().filter(b=>b.date===dateEl.value).map(b=>b.time);opts.forEach(t=>{let b=document.createElement('button');b.type='button';b.className='slot';b.textContent=label(t);b.disabled=taken.includes(t);b.setAttribute('aria-pressed','false');b.onclick=()=>{chosenTime=t;document.querySelectorAll('.slot').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true')};slotsEl.appendChild(b)})}
-dateEl.addEventListener('change',render);
-form.addEventListener('submit',e=>{e.preventDefault();result.style.display='block';if(!dateEl.value||!chosenTime){result.textContent='Please choose an available date and time first.';return}let rows=getBookings();if(rows.some(b=>b.date===dateEl.value&&b.time===chosenTime)){result.textContent='That slot has just been selected. Please choose another.';render();return}let booking={id:'CM-'+Date.now(),date:dateEl.value,time:chosenTime,name:document.getElementById('name').value,email:document.getElementById('email').value,phone:document.getElementById('phone').value,notes:document.getElementById('notes').value,price:50,payment:'In person'};rows.push(booking);saveBookings(rows);result.textContent='Demo request saved for '+dateEl.value+' at '+label(chosenTime)+'. £50 payable in person. No email has been sent and the therapist has not been notified.';form.reset();dateEl.value=booking.date;render()});
-</script></body></html>
+</body>
+</html>
