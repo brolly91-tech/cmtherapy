@@ -85,9 +85,15 @@ h1{font-size:clamp(1.3rem,4.2vh,2rem);margin:8px 0 10px}
 .map-panel{position:static;display:flex;flex-direction:column;min-height:0}
 .map-panel h2{margin:0 0 8px;font-size:1.2rem}
 #map{flex:1;min-height:0;height:auto;aspect-ratio:auto}
-.map-note{margin:6px 0 0;font-size:.75rem}
+.map-actions{margin-top:8px}
 footer{flex:none;padding:10px}
 }
+.dir-link{color:var(--silver);text-decoration:none;border-bottom:1px solid var(--silver);font-size:.85rem}.dir-link:hover{color:#fff;border-color:#fff}
+.map-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.btn-sm{padding:9px 16px;font-size:.85rem}
+.btn-outline{background:transparent;color:var(--white);border:1px solid var(--silver)}
+.btn-outline:hover{background:#252525}
+.map-panel .btn{margin:0}
 </style></head>
 <body>
 <header><div class="brand"><img src="original-logo-rbg.png" alt=""> <span>CM MASSAGE THERAPY</span></div><div class="nav"><a class="btn" href="https://www.slotivo.co.uk/widget/cm-massage" target="_blank">BOOK YOUR APPOINTMENT</a></div></header>
@@ -103,7 +109,7 @@ footer{flex:none;padding:10px}
 <div class="price"><strong>£50</strong><span>Manual Lymphatic Drainage, 45 mins</span></div>
 </div>
 </div>
-<aside class="map-panel" aria-label="Google map showing Dungiven"><h2>Find us</h2><div id="map" role="application" aria-label="Interactive Google map centred on Dungiven"><iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d5925!2d-6.9049046!3d54.8962002!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x48606d444d855bf9%3A0x13115d5e1ff5cd00!2sCM%20Massage!5e0!3m2!1sen!2suk!4v1797121058094!5m2!1sen!2suk" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="map-note">Map centred on Dungiven. The exact clinic pin can be added once the full address is provided.</p></aside>
+<aside class="map-panel" aria-label="Google map showing Dungiven"><h2>Find us</h2><div id="map" role="application" aria-label="Interactive Google map centred on Dungiven"><iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d5925!2d-6.9049046!3d54.8962002!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x48606d444d855bf9%3A0x13115d5e1ff5cd00!2sCM%20Massage!5e0!3m2!1sen!2suk!4v1797121058094!5m2!1sen!2suk" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="map-actions"><a class="btn btn-sm" href="https://www.google.com/maps/dir/?api=1&destination=CM+Massage+Dungiven" target="_blank" rel="noopener noreferrer">Get Directions</a><a class="btn btn-sm btn-outline" href="https://www.google.com/maps/search/?api=1&query=CM+Massage+Dungiven" target="_blank" rel="noopener noreferrer">Open in Google Maps</a></div></aside>
 </section>
 
 <footer><a class="social-link" href="https://www.facebook.com/people/CM-Massage-Therapy/61563461102749/" target="_blank" rel="noopener noreferrer" aria-label="Visit CM Massage Therapy on Facebook">
